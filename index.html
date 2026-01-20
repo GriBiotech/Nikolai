@@ -3,442 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Математика 5 класс | Параграф 28</title>
+    <title>Математика 5 класс | §28</title>
     <style>
-        :root {
-            --primary: #2196F3;
-            --success: #4CAF50;
-            --danger: #F44336;
-            --warning: #FF9800;
-            --bg: #E3F2FD;
-            --card: #ffffff;
-        }
+        :root { --main: #2196F3; --ok: #4CAF50; --err: #F44336; --bg: #E3F2FD; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .task-card { margin-top: 20px; }
+        .btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; color: white; margin-top: 15px; transition: 0.2s; }
+        .btn:hover { opacity: 0.9; transform: scale(1.01); }
+        .btn-check { background: var(--ok); }
+        .btn-next { background: var(--main); display: none; }
+        .btn-explain { background: #FFC107; color: #333; display: none; font-weight: bold; }
         
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Блок теории */
-        .theory-card {
-            background: #FFF3E0;
-            border-left: 6px solid var(--warning);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
+        input { font-size: 24px; padding: 10px; width: 80%; text-align: center; border: 2px solid #ddd; border-radius: 10px; outline: none; }
+        input:focus { border-color: var(--main); }
         
-        .theory-title {
-            color: #E65100;
-            margin-top: 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .theory-content {
-            display: none; /* Скрыто по умолчанию */
-            margin-top: 15px;
-        }
-
-        .rule {
-            background: rgba(255, 255, 255, 0.6);
-            padding: 10px;
-            border-radius: 8px;
-            margin: 10px 0;
-        }
-
-        /* Дроби в тексте */
-        .frac {
-            display: inline-flex;
-            flex-direction: column;
-            text-align: center;
-            vertical-align: middle;
-            font-size: 0.9em;
-            margin: 0 4px;
-        }
-        .frac .top { border-bottom: 2px solid #333; padding: 0 2px; }
-        .frac .bottom { padding: 0 2px; }
-
-        /* Карточка задачи */
-        .task-card {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .task-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .task-number {
-            background: var(--primary);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .task-text {
-            font-size: 20px;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        /* Поля ввода */
-        .input-area {
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #F5F5F5;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        input[type="text"], input[type="number"] {
-            font-size: 20px;
-            padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            width: 150px;
-            text-align: center;
-            margin: 5px;
-        }
-
-        /* Кнопки */
-        .btn {
-            border: none;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
-            width: 100%;
-        }
+        .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 5px; font-weight: bold; font-size: 1.1em; }
+        .top { border-bottom: 2px solid black; padding: 0 3px; }
         
-        .btn-check { background: var(--success); color: white; }
-        .btn-check:hover { background: #43A047; }
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 10px; display: none; font-size: 18px; }
+        .ok-msg { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+        .err-msg { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
         
-        .btn-next { background: var(--primary); color: white; display: none; margin-top: 15px; }
-        
-        .btn-explain { 
-            background: #FFD54F; 
-            color: #333; 
-            display: none; /* Скрыта пока нет ошибки */
-            margin-top: 15px; 
-            font-weight: bold;
-        }
-        .btn-explain:hover { background: #FFCA28; }
-
-        /* Обратная связь */
-        .feedback {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            display: none;
-            text-align: left;
-        }
-        .correct-msg { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
-        .error-msg { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
-
-        .explanation-box {
-            display: none;
-            background: #FFF8E1;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-            border-left: 4px solid #FFC107;
-            font-size: 16px;
-        }
-
-        /* Прогресс бар */
-        .progress-container {
-            margin-bottom: 20px;
-            background: #ddd;
-            height: 10px;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-        .progress-bar {
-            height: 100%;
-            background: var(--primary);
-            width: 0%;
-            transition: width 0.3s;
-        }
-
+        #explanation { display: none; background: #FFF8E1; padding: 20px; margin-top: 15px; border-radius: 10px; border-left: 5px solid #FFC107; line-height: 1.5; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    
-    <div class="theory-card">
-        <h2 class="theory-title" onclick="toggleTheory()">
-            📖 Шпаргалка: Параграф 28 (Нажми, чтобы открыть) 
-            <span style="font-size: 12px;">▼</span>
-        </h2>
-        <div class="theory-content" id="theoryContent">
-            <div class="rule">
-                <h3>🍰 Пример с тортом</h3>
-                <p>Если торт разрезали на 6 кусков, а ты взял 7... значит, ты взял <b>больше одного торта</b>!</p>
-                <p>
-                    <span class="frac"><span class="top">5</span><span class="bottom">6</span></span> < 1 (Правильная дробь)<br>
-                    <span class="frac"><span class="top">6</span><span class="bottom">6</span></span> = 1 (Неправильная, равна целому)<br>
-                    <span class="frac"><span class="top">7</span><span class="bottom">6</span></span> > 1 (Неправильная, больше целого)
-                </p>
-            </div>
-            <div class="rule">
-                <h3>Правила:</h3>
-                <ul>
-                    <li><b>Правильная дробь:</b> Числитель < Знаменателя. (Всегда меньше 1).</li>
-                    <li><b>Неправильная дробь:</b> Числитель ≥ Знаменателя. (Больше или равна 1).</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
+    <h2 style="text-align: center; color: #1565C0;">Тренажер: Параграф 28</h2>
+    <div style="background: #E1F5FE; padding: 15px; border-radius: 10px; color: #0277BD; margin-bottom: 20px;">
+        💡 <b>Подсказка:</b><br>
+        Если нужно перечислить числа, пиши их через запятую: <b>1, 2, 3</b>
     </div>
 
     <div class="task-card">
-        <div class="task-header">
-            <span class="task-number" id="taskNum">Задача №...</span>
-            <span style="color: #777; font-size: 14px;">Вопрос <span id="qCurrent">1</span> из <span id="qTotal">10</span></span>
-        </div>
-
-        <div class="task-text" id="taskText">
-            Загрузка задачи...
-        </div>
-
-        <div class="input-area" id="inputArea">
-            </div>
-
-        <button class="btn btn-check" onclick="checkAnswer()">Проверить ответ</button>
+        <div style="font-size: 14px; color: gray; margin-bottom: 10px;">Вопрос <span id="qNum">1</span> из <span id="qTotal">10</span></div>
+        <div id="taskText" style="font-size: 22px; font-weight: 500; margin-bottom: 25px; line-height: 1.4;">Загрузка...</div>
         
+        <div style="text-align: center;">
+            <input type="text" id="ans" placeholder="Твой ответ..." autocomplete="off">
+        </div>
+
+        <button class="btn btn-check" onclick="check()">Проверить</button>
         <div id="feedback" class="feedback"></div>
-
-        <button class="btn btn-explain" id="explainBtn" onclick="showExplanation()">🤔 Объясните, как решать?</button>
-        <div class="explanation-box" id="explanationText"></div>
-
+        
+        <button class="btn btn-explain" id="explainBtn" onclick="showExpl()">🤔 Объясни, как решать</button>
+        <div id="explanation"></div>
+        
         <button class="btn btn-next" id="nextBtn" onclick="nextTask()">Следующая задача ➡</button>
     </div>
-
 </div>
 
 <script>
-    // БАЗА ДАННЫХ ЗАДАЧ (Все типы из Виленкина §28)
+    // id: нужен для идентификации типа ответа
+    // a: правильный ответ. Если строка с запятыми - это список. Если массив [8] - это число.
     const tasks = [
-        {
-            id: "5.132",
-            type: "calc",
-            text: "<b>Задача 5.132 (Модифицированная)</b><br>Длина отрезка MN = 12 см.<br>Найди длину отрезка AB, если он составляет <span class='frac'><span class='top'>2</span><span class='bottom'>3</span></span> длины MN.<br>И найди длину CD, если он составляет <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> длины MN.",
-            inputs: [
-                {label: "AB (см)", correct: 8},
-                {label: "CD (см)", correct: 16}
-            ],
-            explanation: "Чтобы найти часть от числа, делим на знаменатель и умножаем на числитель.<br>1) 12 : 3 * 2 = 8 (см).<br>2) 12 : 3 * 4 = 16 (см).<br>Заметь: 4/3 — неправильная дробь, поэтому отрезок CD получился больше самого MN!"
-        },
-        {
-            id: "5.134-A",
-            type: "list",
-            text: "<b>Задача 5.134 (а)</b><br>Запиши через запятую (например: 1, 2, 3) все числители, при которых дробь <span class='frac'><span class='top'>x</span><span class='bottom'>7</span></span> будет <b>правильной</b>.",
-            inputs: [{label: "x может быть:", correct: "1,2,3,4,5,6"}],
-            explanation: "Дробь правильная, если числитель строго МЕНЬШЕ знаменателя.<br>Знаменатель 7.<br>Значит, числитель может быть: 1, 2, 3, 4, 5, 6."
-        },
-        {
-            id: "5.134-B",
-            type: "list",
-            text: "<b>Задача 5.134 (б)</b><br>Запиши через запятую все знаменатели, при которых дробь <span class='frac'><span class='top'>6</span><span class='bottom'>x</span></span> будет <b>неправильной</b>.",
-            inputs: [{label: "x может быть:", correct: "1,2,3,4,5,6"}],
-            explanation: "Дробь неправильная, если числитель БОЛЬШЕ или РАВЕН знаменателю.<br>Числитель 6.<br>Значит, знаменатель должен быть маленьким (или равным 6): 1, 2, 3, 4, 5, 6."
-        },
-        {
-            id: "5.135",
-            type: "list",
-            text: "<b>Задача 5.135</b><br>Найди все натуральные значения <b>a</b>, при которых одновременно:<br>дробь <span class='frac'><span class='top'>a</span><span class='bottom'>8</span></span> правильная,<br>И дробь <span class='frac'><span class='top'>5</span><span class='bottom'>a</span></span> неправильная.",
-            inputs: [{label: "a =", correct: "1,2,3,4,5"}],
-            explanation: "1) Чтобы a/8 была правильной, a < 8 (т.е. 1..7).<br>2) Чтобы 5/a была неправильной, 5 должно быть больше или равно a. Значит a ≤ 5.<br>Совмещаем: числа от 1 до 5."
-        },
-        {
-            id: "5.137",
-            type: "calc",
-            text: "<b>Задача 5.137</b><br>Из 1 кг муки получается 4 пирога.<br>Сколько кг муки нужно для 11 пирогов?<br>Запиши ответ дробью (например, 11/4).",
-            inputs: [{label: "кг муки", correct: "11/4"}],
-            explanation: "Один пирог требует 1/4 кг муки.<br>Значит, 11 пирогов требуют 11 раз по 1/4 = 11/4 кг."
-        },
-        {
-            id: "5.138",
-            type: "calc",
-            text: "<b>Задача 5.138 (Про ремонт)</b><br>Строители делали ремонт 55 дней.<br>Это составило <span class='frac'><span class='top'>5</span><span class='bottom'>4</span></span> от запланированного времени (работали медленно).<br>Сколько дней было в плане?",
-            inputs: [{label: "Дней по плану", correct: 44}],
-            explanation: "55 дней — это 5 частей (числитель).<br>Значит, 1 часть = 55 : 5 = 11 дней.<br>План состоял из 4 частей (знаменатель).<br>План = 11 * 4 = 44 дня."
-        },
-        {
-            id: "5.139",
-            type: "calc",
-            text: "<b>Задача 5.139</b><br>Робот сделал 120 деталей.<br>Это составляет <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> нормы рабочего.<br>Какова норма рабочего?",
-            inputs: [{label: "Деталей", correct: 90}],
-            explanation: "120 деталей — это 4 части (числитель).<br>1 часть = 120 : 4 = 30 деталей.<br>Норма рабочего — это 3 части (знаменатель).<br>Норма = 30 * 3 = 90."
-        },
-        {
-            id: "5.140",
-            type: "calc",
-            text: "<b>Задача 5.140</b><br>Турист прошел 20 км, что составило <span class='frac'><span class='top'>5</span><span class='bottom'>6</span></span> всего маршрута.<br>Какова длина всего маршрута?",
-            inputs: [{label: "Всего км", correct: 24}],
-            explanation: "20 км — это 5 частей.<br>1 часть = 20 : 5 = 4 км.<br>Весь маршрут (6 частей) = 4 * 6 = 24 км."
-        },
-        {
-            id: "5.141",
-            type: "calc",
-            text: "<b>Задача 5.141</b><br>Концерт должен был идти 2 часа (120 минут).<br>Но артистов вызывали на бис, и концерт длился <span class='frac'><span class='top'>13</span><span class='bottom'>10</span></span> запланированного времени.<br>Сколько МИНУТ длился концерт?",
-            inputs: [{label: "Минут", correct: 156}],
-            explanation: "Запланировано: 120 мин.<br>Находим 1/10 часть: 120 : 10 = 12 мин.<br>Концерт шел 13 частей: 12 * 13 = 156 минут."
-        },
-        {
-            id: "Final",
-            type: "calc",
-            text: "<b>Финальный вопрос!</b><br>Напиши любую неправильную дробь со знаменателем 5, которая больше 2.",
-            inputs: [{label: "Дробь", correct: "any"}], // Особая проверка
-            explanation: "Любая дробь вида x/5, где x > 10.<br>Например: 11/5, 12/5, 20/5."
-        }
+        { t: "Запиши через запятую (например: 1, 2...) все числители, при которых дробь <span class='frac'><span class='top'>x</span><span class='bottom'>7</span></span> будет <b>правильной</b>.", a: "1,2,3,4,5,6", e: "Дробь правильная, если числитель <b>меньше</b> знаменателя.<br>Знаменатель 7.<br>Числа меньше 7: 1, 2, 3, 4, 5, 6." },
+        
+        { t: "Запиши через запятую все знаменатели, при которых дробь <span class='frac'><span class='top'>6</span><span class='bottom'>x</span></span> будет <b>неправильной</b>.", a: "1,2,3,4,5,6", e: "Дробь неправильная, если числитель <b>больше или равен</b> знаменателю.<br>Числитель 6.<br>Значит знаменатель должен быть от 1 до 6." },
+        
+        { t: "Длина отрезка MN = 12 см. Найди длину отрезка AB, если он составляет <span class='frac'><span class='top'>2</span><span class='bottom'>3</span></span> длины MN.", a: [8], e: "Чтобы найти часть, делим на низ (знаменатель) и умножаем на верх (числитель):<br>12 : 3 * 2 = 8 см." },
+        
+        { t: "Длина отрезка MN = 12 см. Найди длину отрезка CD, если он составляет <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> длины MN.", a: [16], e: "12 : 3 * 4 = 16 см.<br>(Отрезок получился больше исходного, так как дробь неправильная)." },
+        
+        { t: "Найди натуральные <b>a</b> (через запятую), при которых:<br>дробь <span class='frac'><span class='top'>a</span><span class='bottom'>8</span></span> правильная,<br>И дробь <span class='frac'><span class='top'>5</span><span class='bottom'>a</span></span> неправильная.", a: "1,2,3,4,5", e: "1) a < 8 (чтобы первая была правильной).<br>2) a ≤ 5 (чтобы вторая была неправильной).<br>Подходят числа от 1 до 5." },
+        
+        { t: "Из 1 кг муки получается 4 пирога. Сколько кг муки нужно для 11 пирогов?<br>(Ответ запиши дробью, например 5/4)", a: "11/4", e: "Один пирог — это 1/4 кг.<br>11 пирогов — это 11 раз по 1/4 = 11/4 кг." },
+        
+        { t: "Строители работали 55 дней. Это составило <span class='frac'><span class='top'>5</span><span class='bottom'>4</span></span> от плана. Сколько дней было в плане?", a: [44], e: "55 дней — это 5 частей (числитель).<br>1 часть = 55 : 5 = 11 дней.<br>План (знаменатель) — 4 части.<br>11 * 4 = 44 дня." },
+        
+        { t: "Робот сделал 120 деталей. Это <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> нормы. Какова норма?", a: [90], e: "120 деталей — это 4 части.<br>1 часть = 30.<br>Норма (3 части) = 30 * 3 = 90." },
+        
+        { t: "Турист прошел 20 км, что составило <span class='frac'><span class='top'>5</span><span class='bottom'>6</span></span> всего маршрута. Какова длина всего маршрута?", a: [24], e: "20 км — это 5 частей.<br>1 часть = 4 км.<br>Весь путь (6 частей) = 4 * 6 = 24 км." },
+        
+        { t: "Концерт (120 мин) длился <span class='frac'><span class='top'>13</span><span class='bottom'>10</span></span> запланированного времени. Сколько минут шел концерт?", a: [156], e: "План: 120 мин.<br>1/10 часть = 12 мин.<br>Шел 13 частей: 12 * 13 = 156 мин." }
     ];
 
-    let currentTaskIdx = 0;
+    let current = 0;
 
     function init() {
         document.getElementById('qTotal').innerText = tasks.length;
-        loadTask(0);
+        load(0);
     }
 
-    function toggleTheory() {
-        let el = document.getElementById('theoryContent');
-        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
-    }
-
-    function loadTask(idx) {
-        let t = tasks[idx];
-        document.getElementById('taskNum').innerText = t.id;
-        document.getElementById('qCurrent').innerText = idx + 1;
-        document.getElementById('taskText').innerHTML = t.text;
+    function load(idx) {
+        let task = tasks[idx];
+        document.getElementById('qNum').innerText = idx + 1;
+        document.getElementById('taskText').innerHTML = task.t;
         
-        // Очистка
-        let area = document.getElementById('inputArea');
-        area.innerHTML = '';
+        // Очистка полей
+        document.getElementById('ans').value = '';
         document.getElementById('feedback').style.display = 'none';
-        document.getElementById('explanationText').style.display = 'none';
         document.getElementById('explainBtn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
         document.getElementById('nextBtn').style.display = 'none';
-        document.querySelector('.btn-check').style.display = 'inline-block';
-
-        // Генерация инпутов
-        t.inputs.forEach((inp, i) => {
-            let label = document.createElement('label');
-            label.innerHTML = `${inp.label} <input type="text" id="inp_${i}" autocomplete="off">`;
-            label.style.display = "block";
-            area.appendChild(label);
-        });
-
-        // Прогресс бар
-        let pct = (idx / tasks.length) * 100;
-        document.getElementById('progressBar').style.width = pct + '%';
+        document.querySelector('.btn-check').style.display = 'block';
     }
 
-    function checkAnswer() {
-        let t = tasks[currentTaskIdx];
-        let allCorrect = true;
-        let inputs = document.querySelectorAll('#inputArea input');
+    function check() {
+        // Получаем "сырой" ответ пользователя
+        let rawInput = document.getElementById('ans').value;
+        let task = tasks[current];
+        let isCorrect = false;
+
+        // ЛОГИКА ПРОВЕРКИ
         
-        inputs.forEach((inp, i) => {
-            let val = inp.value.replace(/\s/g, '').replace(',', '.');
-            let correct = t.inputs[i].correct;
-
-            // Логика проверки
-            let isOk = false;
+        // 1. Если правильный ответ - это СПИСОК (строка с запятыми "1,2,3")
+        if (typeof task.a === 'string' && task.a.includes(',')) {
+            // Убираем пробелы, разбиваем по запятой, сортируем числа
+            // Пример: ввел "2, 1, 3" -> стало "1,2,3"
+            let userNums = rawInput.replace(/\s/g, '').split(',').filter(n => n).map(Number).sort((a,b)=>a-b).join(',');
+            let correctNums = task.a.split(',').map(Number).sort((a,b)=>a-b).join(',');
             
-            if (t.id === "Final") {
-                // Особая логика для финального вопроса (x/5 > 2 -> x > 10)
-                if (val.includes('/')) {
-                    let parts = val.split('/');
-                    if (parts[1] == '5' && parseInt(parts[0]) > 10) isOk = true;
-                }
-            } else if (typeof correct === 'number') {
-                if (Math.abs(parseFloat(val) - correct) < 0.1) isOk = true;
-            } else if (String(correct).includes('/')) {
-                if (val === String(correct)) isOk = true;
-            } else {
-                // Сравнение списков (1,2,3)
-                let userArr = val.split(',').map(Number).sort().join(',');
-                if (userArr === String(correct)) isOk = true;
-            }
+            if (userNums === correctNums) isCorrect = true;
+        }
+        
+        // 2. Если правильный ответ - это ЧИСЛО (массив [8])
+        else if (Array.isArray(task.a)) {
+            // Здесь заменяем запятую на точку (2,5 -> 2.5)
+            let userNum = parseFloat(rawInput.replace(',', '.').replace(/\s/g, ''));
+            if (Math.abs(userNum - task.a[0]) < 0.1) isCorrect = true;
+        }
+        
+        // 3. Если ответ - ДРОБЬ строкой ("11/4")
+        else {
+            if (rawInput.replace(/\s/g, '') === task.a) isCorrect = true;
+        }
 
-            if (!isOk) {
-                inp.style.borderColor = 'red';
-                inp.style.backgroundColor = '#FFEBEE';
-                allCorrect = false;
-            } else {
-                inp.style.borderColor = 'green';
-                inp.style.backgroundColor = '#E8F5E9';
-            }
-        });
-
+        // ВЫВОД РЕЗУЛЬТАТА
         let fb = document.getElementById('feedback');
         fb.style.display = 'block';
 
-        if (allCorrect) {
-            fb.innerHTML = "✅ <b>Молодец! Абсолютно верно.</b>";
-            fb.className = "feedback correct-msg";
+        if (isCorrect) {
+            fb.innerHTML = "✅ <b>Правильно! Молодец!</b>";
+            fb.className = "feedback ok-msg";
             document.querySelector('.btn-check').style.display = 'none';
             document.getElementById('nextBtn').style.display = 'block';
             document.getElementById('explainBtn').style.display = 'none';
         } else {
-            fb.innerHTML = "❌ <b>Есть ошибки.</b> Попробуй исправить или нажми кнопку помощи.";
-            fb.className = "feedback error-msg";
+            fb.innerHTML = "❌ <b>Ошибка.</b> Попробуй еще раз или посмотри объяснение.";
+            fb.className = "feedback err-msg";
             document.getElementById('explainBtn').style.display = 'block';
         }
     }
 
-    function showExplanation() {
-        let t = tasks[currentTaskIdx];
-        let box = document.getElementById('explanationText');
-        box.innerHTML = "<b>Объяснение:</b><br>" + t.explanation;
-        box.style.display = 'block';
+    function showExpl() {
+        let ex = document.getElementById('explanation');
+        ex.style.display = 'block';
+        ex.innerHTML = "<b>Как решать:</b><br>" + tasks[current].e;
     }
 
     function nextTask() {
-        currentTaskIdx++;
-        if (currentTaskIdx < tasks.length) {
-            loadTask(currentTaskIdx);
-        } else {
+        current++;
+        if (current < tasks.length) load(current);
+        else {
             document.querySelector('.container').innerHTML = `
-                <div style="text-align: center; padding: 50px;">
-                    <h1>🎉 Поздравляю!</h1>
-                    <p>Ты решил все задачи из параграфа 28!</p>
-                    <p style="font-size: 50px;">⭐⭐⭐⭐⭐</p>
-                    <button class="btn btn-next" onclick="location.reload()" style="display:inline-block">Начать заново</button>
-                </div>
-            `;
+                <div style="text-align: center; padding: 40px;">
+                    <h1>🏆 ПОБЕДА!</h1>
+                    <p style="font-size: 20px;">Ты прошел весь параграф 28!</p>
+                    <button class='btn btn-next' onclick='location.reload()' style='display:block'>Начать заново</button>
+                </div>`;
         }
     }
 
-    // Запуск
+    // Запуск при старте
     init();
+    
+    // Обработка Enter
+    document.getElementById('ans').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') check();
+    });
 
 </script>
 
