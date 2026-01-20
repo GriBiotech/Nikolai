@@ -2,268 +2,392 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Дроби для Николая 😎</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мега-Дроби: Параграф 28</title>
     <style>
-        body {
-            font-family: 'Comic Sans MS', 'Verdana', sans-serif; /* Шрифты для детей */
-            background-color: #E0F7FA;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            padding: 30px;
-            border: 4px solid #4DD0E1;
-        }
-        h1 { color: #00838F; text-align: center; }
-        h2 { color: #0097A7; margin-top: 30px; }
+        :root { --main: #2196F3; --accent: #FF9800; --bg: #E3F2FD; }
+        body { font-family: 'Comic Sans MS', sans-serif; background: var(--bg); margin: 0; padding: 10px; }
         
-        .btn {
-            background: #FF7043;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 18px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            margin: 5px;
-        }
-        .btn:hover { transform: scale(1.05); background: #F4511E; }
-        .btn-help { background: #26A69A; }
-        .btn-check { background: #66BB6A; width: 100%; font-size: 22px; margin-top: 20px;}
-
-        /* Стили для дробей */
-        .fraction {
-            display: inline-block;
-            text-align: center;
-            vertical-align: middle;
-            margin: 0 5px;
-            font-size: 24px;
-            font-weight: bold;
-        }
-        .top { border-bottom: 2px solid black; display: block; padding: 0 5px; }
-        .bottom { display: block; padding: 0 5px; }
-
-        /* Блок объяснения */
-        #theory {
-            display: none;
-            background: #FFF3E0;
-            padding: 20px;
-            border-radius: 15px;
-            border-left: 5px solid #FF9800;
-            margin-bottom: 20px;
-        }
-        .rule-box {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-
-        /* Задания */
-        .task-box {
-            background: #F1F8E9;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            border: 2px dashed #AED581;
-        }
+        .container { max-width: 700px; margin: 0 auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         
-        .fraction-card {
-            display: inline-block;
-            background: white;
-            padding: 10px 20px;
-            margin: 10px;
-            border-radius: 10px;
-            border: 2px solid #ccc;
-            cursor: pointer;
-            user-select: none;
-        }
-        .fraction-card.selected {
-            border-color: #2ECC71;
-            background-color: #E8F5E9;
-            transform: scale(1.1);
+        h1 { color: #1565C0; text-align: center; margin-bottom: 5px; }
+        p.subtitle { text-align: center; color: #555; margin-bottom: 20px; }
+
+        .level-badge { background: var(--main); color: white; padding: 5px 15px; border-radius: 15px; font-size: 14px; display: inline-block; margin-bottom: 10px; }
+
+        .task-card { 
+            border: 3px solid #BBDEFB; 
+            border-radius: 15px; 
+            padding: 20px; 
+            margin-bottom: 30px; 
+            background: #F8FDFF;
+            position: relative;
         }
 
-        .feedback {
-            font-size: 18px;
-            margin-top: 15px;
-            font-weight: bold;
-            padding: 10px;
-            border-radius: 8px;
-        }
-        .success { background: #D4EDDA; color: #155724; }
-        .error { background: #F8D7DA; color: #721C24; }
+        .fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-weight: bold; font-size: 22px; margin: 0 5px; }
+        .top { border-bottom: 2px solid black; padding: 0 5px; }
+        .bottom { padding: 0 5px; }
+        .fr-text { font-size: 22px; font-weight: bold; }
+
+        /* Элементы управления */
+        button { cursor: pointer; border: none; outline: none; transition: 0.2s; font-family: inherit; }
+        .btn-check { background: #4CAF50; color: white; padding: 10px 20px; border-radius: 10px; font-size: 18px; width: 100%; margin-top: 15px; }
+        .btn-check:hover { background: #43A047; transform: scale(1.02); }
         
-        input {
-            width: 60px;
-            font-size: 20px;
-            text-align: center;
-            border: 2px solid #aaa;
-            border-radius: 5px;
-        }
+        .btn-option { background: white; border: 2px solid #ddd; padding: 10px; border-radius: 10px; margin: 5px; font-size: 18px; min-width: 60px; }
+        .btn-option.selected { border-color: var(--main); background: #E3F2FD; transform: scale(1.1); font-weight: bold; }
+
+        input[type="text"] { font-size: 20px; padding: 8px; border-radius: 8px; border: 2px solid #ccc; width: 80%; text-align: center; }
+
+        /* Обратная связь */
+        .feedback { margin-top: 15px; padding: 10px; border-radius: 10px; display: none; }
+        .success { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+        .error { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+
+        /* Скрытые подсказки */
+        .hint-btn { background: #FFEB3B; color: #333; padding: 5px 10px; border-radius: 20px; font-size: 14px; margin-bottom: 10px; }
+        .hint-text { display: none; background: #FFF9C4; padding: 10px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; border-left: 4px solid #FBC02D; }
+
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🚀 Математика 5 класс: Параграф 28</h1>
-    <p style="text-align: center; font-size: 18px;">Тема: <b>Правильные и неправильные дроби</b></p>
-    
-    <div style="text-align: center; margin-bottom: 20px;">
-        <button class="btn btn-help" onclick="toggleTheory()">💡 Как это решать? (Шпаргалка)</button>
-    </div>
+    <h1>📚 Математика 5 класс</h1>
+    <p class="subtitle">Полный разбор Параграфа 28 (Виленкин)</p>
 
-    <div id="theory">
-        <div class="rule-box">
-            <h3>Простое правило для Коли:</h3>
-            <p>Представь, что дробь — это <b>Гномик с рюкзаком</b>.</p>
-            <ul>
-                <li>🔼 <b>Числитель</b> (сверху) — это сам Гномик.</li>
-                <li>🔽 <b>Знаменатель</b> (снизу) — это Рюкзак.</li>
-            </ul>
-            <hr>
-            <p>✅ <b>ПРАВИЛЬНАЯ ДРОБЬ:</b> Гномик меньше рюкзака (или такой же). Ему легко идти.<br>
-            <i>Пример:</i> <span class="fraction"><span class="top">3</span><span class="bottom">5</span></span> (3 меньше 5) — это <b>меньше 1</b> (меньше целого).</p>
-            
-            <p>❌ <b>НЕПРАВИЛЬНАЯ ДРОБЬ:</b> Гномик больше рюкзака! Рюкзак маленький, а Гном огромный. Это неправильно, он упадет!<br>
-            <i>Пример:</i> <span class="fraction"><span class="top">8</span><span class="bottom">3</span></span> (8 больше 3) — это <b>больше 1</b>.</p>
-            
-            <p>⚡ <b>Важно:</b> Если Гном и Рюкзак одинаковые (<span class="fraction"><span class="top">5</span><span class="bottom">5</span></span>), то это <b>равно 1</b> (но дробь называется неправильной).</p>
+    <div class="task-card">
+        <span class="level-badge">Уровень 1: Понятия</span>
+        <button class="hint-btn" onclick="toggleHint('h1')">❓ Напомнить правило</button>
+        <div id="h1" class="hint-text">
+            <b>Правильная:</b> Числитель < Знаменателя (Голова меньше туловища).<br>
+            <b>Неправильная:</b> Числитель ≥ Знаменателя.
         </div>
-    </div>
-
-    <div class="task-box">
-        <h2>Задание №1: Охота на правильные дроби</h2>
-        <p>Кликни только на те дроби, которые являются <b>ПРАВИЛЬНЫМИ</b> (меньше единицы).</p>
-        <div id="task1-area">
-            </div>
-        <div id="fb1" class="feedback"></div>
-        <button class="btn btn-check" onclick="checkTask1()">Проверить</button>
-    </div>
-
-    <div class="task-box">
-        <h2>Задание №2: Сравнение с Единицей</h2>
-        <p>Поставь правильный знак: <b>&lt;</b> (меньше), <b>&gt;</b> (больше) или <b>=</b> (равно).</p>
         
-        <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap;">
-            
-            <div style="text-align: center; margin: 10px;">
-                <span class="fraction"><span class="top">4</span><span class="bottom">7</span></span>
-                <select id="sign1"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
-                1
-            </div>
+        <h3>Выбери только ПРАВИЛЬНЫЕ дроби:</h3>
+        <div id="lvl1-area"></div>
+        <div id="fb1" class="feedback"></div>
+        <button class="btn-check" onclick="checkLvl1()">Проверить</button>
+    </div>
 
-            <div style="text-align: center; margin: 10px;">
-                <span class="fraction"><span class="top">15</span><span class="bottom">15</span></span>
-                <select id="sign2"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
-                1
+    <div class="task-card">
+        <span class="level-badge">Уровень 2: Сравнение с 1</span>
+        <h3>Поставь знак (<, >, =):</h3>
+        <div style="text-align: center; margin: 20px 0;">
+            <div id="lvl2-prob" style="font-size: 24px; margin-bottom: 15px;"></div>
+            <div>
+                <button class="btn-option" onclick="selectSign('<', this)"><</button>
+                <button class="btn-option" onclick="selectSign('>', this)">></button>
+                <button class="btn-option" onclick="selectSign('=', this)">=</button>
             </div>
-
-            <div style="text-align: center; margin: 10px;">
-                <span class="fraction"><span class="top">102</span><span class="bottom">100</span></span>
-                <select id="sign3"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
-                1
-            </div>
-
         </div>
         <div id="fb2" class="feedback"></div>
-        <button class="btn btn-check" onclick="checkTask2()">Проверить</button>
+        <button class="btn-check" onclick="checkLvl2()">Проверить</button>
+    </div>
+
+    <div class="task-card">
+        <span class="level-badge">Уровень 3: Задачи с переменной (Hard)</span>
+        <button class="hint-btn" onclick="toggleHint('h3')">❓ Как решать?</button>
+        <div id="h3" class="hint-text">
+            Если дробь x/5 правильная, то x должен быть строго меньше 5.<br>
+            Перечисли числа через запятую: 1, 2, 3...
+        </div>
+
+        <h3 id="lvl3-quest"></h3>
+        <div style="text-align: center;">
+            <div id="lvl3-fraction" style="margin-bottom: 15px;"></div>
+            <p>Чему может быть равен <b>x</b>?</p>
+            <input type="text" id="ans3" placeholder="Например: 1, 2, 3">
+        </div>
+        <div id="fb3" class="feedback"></div>
+        <button class="btn-check" onclick="checkLvl3()">Проверить</button>
+    </div>
+
+    <div class="task-card">
+        <span class="level-badge">Уровень 4: Координатный луч</span>
+        <h3>Где находится эта точка?</h3>
+        <div style="text-align: center; margin: 20px;">
+            <div id="lvl4-fraction" style="margin-bottom: 20px;"></div>
+            <p>Эта точка лежит на луче...</p>
+            <button class="btn-option" style="width: 45%" onclick="selectRay('left', this)">⬅ Левее единицы (ближе к 0)</button>
+            <button class="btn-option" style="width: 45%" onclick="selectRay('right', this)">Правее единицы ➡</button>
+            <button class="btn-option" style="width: 45%; margin-top:10px;" onclick="selectRay('equal', this)">Совпадает с единицей 📍</button>
+        </div>
+        <div id="fb4" class="feedback"></div>
+        <button class="btn-check" onclick="checkLvl4()">Проверить</button>
+    </div>
+
+     <div class="task-card">
+        <span class="level-badge">Уровень 5: Жизненная задача</span>
+        <h3 id="lvl5-text"></h3>
+        <div style="text-align: center; margin: 15px;">
+            <button class="btn-option" onclick="selectText(true, this)">Да, хватит ✅</button>
+            <button class="btn-option" onclick="selectText(false, this)">Нет, не хватит ❌</button>
+        </div>
+        <div id="fb5" class="feedback"></div>
+        <button class="btn-check" onclick="checkLvl5()">Проверить</button>
     </div>
 
 </div>
 
 <script>
-    // Генерация задания 1
-    const fractions1 = [
-        {n: 3, d: 4, correct: true},  // Правильная
-        {n: 5, d: 2, correct: false}, // Неправильная
-        {n: 7, d: 7, correct: false}, // Неправильная (равна 1)
-        {n: 1, d: 10, correct: true}, // Правильная
-        {n: 12, d: 5, correct: false},// Неправильная
-        {n: 99, d: 100, correct: true} // Правильная
-    ];
+    // --- УТИЛИТЫ ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function createFractionHTML(n, d) { return `<span class="fraction"><span class="top">${n}</span><span class="bottom">${d}</span></span>`; }
+    function toggleHint(id) { let el = document.getElementById(id); el.style.display = (el.style.display==='block')?'none':'block'; }
 
-    const container1 = document.getElementById('task1-area');
-    fractions1.forEach((f, index) => {
-        let el = document.createElement('div');
-        el.className = 'fraction-card';
-        el.innerHTML = `<span class="fraction"><span class="top">${f.n}</span><span class="bottom">${f.d}</span></span>`;
-        el.onclick = () => el.classList.toggle('selected');
-        el.dataset.index = index;
-        container1.appendChild(el);
-    });
-
-    function toggleTheory() {
-        let t = document.getElementById('theory');
-        t.style.display = (t.style.display === 'block') ? 'none' : 'block';
+    // --- УРОВЕНЬ 1: Сортировка ---
+    let tasks1 = [];
+    function initLvl1() {
+        let area = document.getElementById('lvl1-area');
+        area.innerHTML = '';
+        tasks1 = [];
+        for(let i=0; i<6; i++) {
+            let d = getRandomInt(3, 15);
+            let n = getRandomInt(1, 20);
+            // Избегаем повторов, чтобы не было скучно, но для простоты оставим рандом
+            let isProper = n < d;
+            tasks1.push({n, d, isProper});
+            
+            let btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerHTML = createFractionHTML(n, d);
+            btn.onclick = function() { this.classList.toggle('selected'); };
+            btn.dataset.idx = i;
+            area.appendChild(btn);
+        }
     }
 
-    function checkTask1() {
-        let cards = document.querySelectorAll('.fraction-card');
-        let errorCount = 0;
-        let selectedCount = 0;
-        let missedCount = 0;
+    function checkLvl1() {
+        let btns = document.querySelectorAll('#lvl1-area .btn-option');
+        let error = false;
+        let missed = false;
+        
+        btns.forEach(btn => {
+            let idx = btn.dataset.idx;
+            let isSelected = btn.classList.contains('selected');
+            let isCorrect = tasks1[idx].isProper;
 
-        cards.forEach((card, idx) => {
-            let isSelected = card.classList.contains('selected');
-            let isCorrect = fractions1[idx].correct;
-
-            if (isSelected) selectedCount++;
-
-            // Сброс цвета
-            card.style.borderColor = '#ccc';
+            btn.style.borderColor = '#ddd';
+            btn.style.background = 'white';
 
             if (isSelected && !isCorrect) {
-                errorCount++;
-                card.style.borderColor = 'red'; // Ошибка
-            } else if (!isSelected && isCorrect) {
-                missedCount++;
+                error = true;
+                btn.style.borderColor = 'red';
+                btn.style.background = '#FFEBEE';
+            }
+            if (!isSelected && isCorrect) {
+                missed = true;
+                btn.style.borderColor = 'orange'; // подсветим пропущенное
+            }
+            if (isSelected && isCorrect) {
+                btn.style.borderColor = 'green';
+                btn.style.background = '#E8F5E9';
             }
         });
 
         let fb = document.getElementById('fb1');
-        if (errorCount === 0 && missedCount === 0 && selectedCount > 0) {
-            fb.innerHTML = "🏆 Отлично! Ты нашел все правильные дроби. У них числитель меньше знаменателя.";
+        fb.style.display = 'block';
+        if (!error && !missed) {
+            fb.innerText = "✅ Все верно! Ты отличил всех «головастиков» (неправильные дроби).";
             fb.className = "feedback success";
-        } else if (errorCount > 0) {
-            fb.innerHTML = "🤔 Ой! Ты выбрал дробь, где верхнее число БОЛЬШЕ (или равно) нижнему. Это неправильные дроби.";
-            fb.className = "feedback error";
-        } else if (missedCount > 0) {
-            fb.innerHTML = "🧐 Ты нашел не всё. Поищи еще дроби, где верхнее число меньше нижнего.";
-            fb.className = "feedback error";
+            setTimeout(initLvl1, 3000); // Новый раунд через 3 сек
         } else {
-            fb.innerHTML = "Ты ничего не выбрал!";
+            fb.innerText = "❌ Есть ошибки. Правильная дробь должна быть МЕНЬШЕ единицы (верх меньше низа).";
             fb.className = "feedback error";
         }
     }
 
-    function checkTask2() {
-        let s1 = document.getElementById('sign1').value; // 4/7 ... 1 (<)
-        let s2 = document.getElementById('sign2').value; // 15/15 ... 1 (=)
-        let s3 = document.getElementById('sign3').value; // 102/100 ... 1 (>)
+    // --- УРОВЕНЬ 2: Знаки ---
+    let task2 = {};
+    let signSelected = '';
+    function initLvl2() {
+        signSelected = '';
+        document.querySelectorAll('#lvl2-prob ~ div .btn-option').forEach(b => b.classList.remove('selected'));
         
+        let type = getRandomInt(1,3);
+        let n, d;
+        if (type === 1) { n = getRandomInt(1, 8); d = getRandomInt(n+1, 15); } // Proper
+        else if (type === 2) { d = getRandomInt(2, 10); n = getRandomInt(d+1, 20); } // Improper
+        else { n = getRandomInt(2,15); d = n; } // Equal
+
+        task2 = {n, d};
+        document.getElementById('lvl2-prob').innerHTML = `${createFractionHTML(n, d)} ... 1`;
+        document.getElementById('fb2').style.display = 'none';
+    }
+
+    function selectSign(s, btn) {
+        signSelected = s;
+        document.querySelectorAll('#lvl2-prob ~ div .btn-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function checkLvl2() {
+        if (!signSelected) return;
+        let correctSign = '=';
+        if (task2.n < task2.d) correctSign = '<';
+        if (task2.n > task2.d) correctSign = '>';
+
         let fb = document.getElementById('fb2');
-        let errors = [];
-
-        if (s1 !== '<') errors.push("В первом примере: 4 меньше 7, значит дробь меньше 1.");
-        if (s2 !== '=') errors.push("Во втором примере: 15 равно 15, значит это ровно 1.");
-        if (s3 !== '>') errors.push("В третьем примере: 102 больше 100, значит дробь больше 1.");
-
-        if (errors.length === 0) {
-            fb.innerHTML = "🎉 Всё верно! Ты мастер сравнения!";
+        fb.style.display = 'block';
+        
+        if (signSelected === correctSign) {
+            fb.innerText = "✅ Правильно! Идем дальше.";
             fb.className = "feedback success";
+            setTimeout(initLvl2, 2000);
         } else {
-            fb.innerHTML = "Есть ошибки:<br>" + errors.join("<br>");
+            fb.innerText = `❌ Ошибка. Если числитель ${task2.n > task2.d ? 'больше' : 'меньше'} знаменателя, то дробь ${task2.n > task2.d ? 'больше' : 'меньше'} 1.`;
             fb.className = "feedback error";
         }
     }
+
+    // --- УРОВЕНЬ 3: Переменная X ---
+    let task3 = {};
+    function initLvl3() {
+        document.getElementById('ans3').value = '';
+        document.getElementById('fb3').style.display = 'none';
+
+        // Два типа задач из учебника:
+        // 1. x/A - правильная
+        // 2. A/x - неправильная
+        let type = getRandomInt(1, 2); 
+        let A = getRandomInt(4, 9); // Небольшое число, чтобы не писать много цифр
+
+        if (type === 1) {
+            // x/A правильная. x < A
+            task3 = { type: 1, val: A, ans: [] };
+            for(let i=1; i<A; i++) task3.ans.push(i);
+            document.getElementById('lvl3-quest').innerText = `При каких натуральных x дробь правильная?`;
+            document.getElementById('lvl3-fraction').innerHTML = createFractionHTML('x', A);
+        } else {
+            // A/x неправильная. x <= A. (x не 0)
+            task3 = { type: 2, val: A, ans: [] };
+            for(let i=1; i<=A; i++) task3.ans.push(i);
+            document.getElementById('lvl3-quest').innerText = `При каких натуральных x дробь НЕправильная?`;
+            document.getElementById('lvl3-fraction').innerHTML = createFractionHTML(A, 'x');
+        }
+    }
+
+    function checkLvl3() {
+        let userStr = document.getElementById('ans3').value;
+        // Парсим ввод: заменяем пробелы, сплитим по запятым
+        let userArr = userStr.replace(/\s/g, '').split(',').map(Number).filter(n => n > 0).sort((a,b)=>a-b);
+        let correctArr = task3.ans.sort((a,b)=>a-b);
+
+        let fb = document.getElementById('fb3');
+        fb.style.display = 'block';
+
+        // Сравнение массивов
+        if (JSON.stringify(userArr) === JSON.stringify(correctArr)) {
+            fb.innerText = "😎 Гениально! Ты нашел все варианты.";
+            fb.className = "feedback success";
+            setTimeout(initLvl3, 4000);
+        } else {
+            fb.innerText = `❌ Почти. Правильный список: ${correctArr.join(', ')}.`;
+            fb.className = "feedback error";
+        }
+    }
+
+    // --- УРОВЕНЬ 4: Луч ---
+    let task4 = {};
+    let raySelected = '';
+    function initLvl4() {
+        raySelected = '';
+        document.querySelectorAll('#lvl4-fraction ~ p ~ button').forEach(b => b.classList.remove('selected'));
+        
+        let n = getRandomInt(2, 20);
+        let d = getRandomInt(2, 20);
+        task4 = {n, d};
+        document.getElementById('lvl4-fraction').innerHTML = createFractionHTML(n, d);
+        document.getElementById('fb4').style.display = 'none';
+    }
+
+    function selectRay(val, btn) {
+        raySelected = val;
+        document.querySelectorAll('#lvl4-fraction ~ p ~ button').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function checkLvl4() {
+        if(!raySelected) return;
+        let correct = 'equal';
+        if (task4.n < task4.d) correct = 'left';
+        if (task4.n > task4.d) correct = 'right';
+
+        let fb = document.getElementById('fb4');
+        fb.style.display = 'block';
+
+        if (raySelected === correct) {
+            fb.innerText = "📍 Точно в цель!";
+            fb.className = "feedback success";
+            setTimeout(initLvl4, 2000);
+        } else {
+            fb.innerText = "❌ Мимо. Вспоминай правило сравнения с 1.";
+            fb.className = "feedback error";
+        }
+    }
+
+    // --- УРОВЕНЬ 5: Текстовая ---
+    let task5 = {};
+    let textSelected = null;
+    function initLvl5() {
+        textSelected = null;
+        document.querySelectorAll('#lvl5-text ~ div .btn-option').forEach(b => b.classList.remove('selected'));
+        document.getElementById('fb5').style.display = 'none';
+
+        // Генерация сюжетов
+        let scenarios = [
+            { t: "У нас {N} кусков пиццы, а гостей {D}. Хватит ли каждому по 1 куску?", logic: "more" }, // Если кусков >= гостей (N >= D) -> Да
+            { t: "В бидоне вмещается {D} литров. Можно ли налить туда {N} литров?", logic: "less" }, // Если N <= D -> Да
+            { t: "Туристы должны пройти {D} км. Они прошли {N} км. Прошли ли они уже весь путь?", logic: "more_eq" } // Если N >= D -> Да
+        ];
+
+        let scen = scenarios[getRandomInt(0, scenarios.length-1)];
+        let n = getRandomInt(3, 15);
+        let d = getRandomInt(3, 15);
+        
+        // Подставляем числа
+        let text = scen.t.replace("{N}", n).replace("{D}", d);
+        
+        let answer = false;
+        if (scen.logic === "more" && n >= d) answer = true;
+        if (scen.logic === "less" && n <= d) answer = true;
+        if (scen.logic === "more_eq" && n >= d) answer = true;
+
+        task5 = { answer };
+        document.getElementById('lvl5-text').innerText = text;
+    }
+
+    function selectText(val, btn) {
+        textSelected = val;
+        document.querySelectorAll('#lvl5-text ~ div .btn-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function checkLvl5() {
+        if (textSelected === null) return;
+        
+        let fb = document.getElementById('fb5');
+        fb.style.display = 'block';
+
+        if (textSelected === task5.answer) {
+            fb.innerText = "🧠 Логично!";
+            fb.className = "feedback success";
+            setTimeout(initLvl5, 3000);
+        } else {
+            fb.innerText = "❌ Подумай еще. Сравни числа.";
+            fb.className = "feedback error";
+        }
+    }
+
+
+    // ЗАПУСК ВСЕХ УРОВНЕЙ
+    initLvl1();
+    initLvl2();
+    initLvl3();
+    initLvl4();
+    initLvl5();
+
 </script>
 
 </body>
