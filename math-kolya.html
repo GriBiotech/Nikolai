@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дроби для Николая 😎</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Verdana', sans-serif; /* Шрифты для детей */
+            background-color: #E0F7FA;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            border: 4px solid #4DD0E1;
+        }
+        h1 { color: #00838F; text-align: center; }
+        h2 { color: #0097A7; margin-top: 30px; }
+        
+        .btn {
+            background: #FF7043;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 5px;
+        }
+        .btn:hover { transform: scale(1.05); background: #F4511E; }
+        .btn-help { background: #26A69A; }
+        .btn-check { background: #66BB6A; width: 100%; font-size: 22px; margin-top: 20px;}
+
+        /* Стили для дробей */
+        .fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .top { border-bottom: 2px solid black; display: block; padding: 0 5px; }
+        .bottom { display: block; padding: 0 5px; }
+
+        /* Блок объяснения */
+        #theory {
+            display: none;
+            background: #FFF3E0;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #FF9800;
+            margin-bottom: 20px;
+        }
+        .rule-box {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Задания */
+        .task-box {
+            background: #F1F8E9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px dashed #AED581;
+        }
+        
+        .fraction-card {
+            display: inline-block;
+            background: white;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+            cursor: pointer;
+            user-select: none;
+        }
+        .fraction-card.selected {
+            border-color: #2ECC71;
+            background-color: #E8F5E9;
+            transform: scale(1.1);
+        }
+
+        .feedback {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .success { background: #D4EDDA; color: #155724; }
+        .error { background: #F8D7DA; color: #721C24; }
+        
+        input {
+            width: 60px;
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #aaa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 Математика 5 класс: Параграф 28</h1>
+    <p style="text-align: center; font-size: 18px;">Тема: <b>Правильные и неправильные дроби</b></p>
+    
+    <div style="text-align: center; margin-bottom: 20px;">
+        <button class="btn btn-help" onclick="toggleTheory()">💡 Как это решать? (Шпаргалка)</button>
+    </div>
+
+    <div id="theory">
+        <div class="rule-box">
+            <h3>Простое правило для Коли:</h3>
+            <p>Представь, что дробь — это <b>Гномик с рюкзаком</b>.</p>
+            <ul>
+                <li>🔼 <b>Числитель</b> (сверху) — это сам Гномик.</li>
+                <li>🔽 <b>Знаменатель</b> (снизу) — это Рюкзак.</li>
+            </ul>
+            <hr>
+            <p>✅ <b>ПРАВИЛЬНАЯ ДРОБЬ:</b> Гномик меньше рюкзака (или такой же). Ему легко идти.<br>
+            <i>Пример:</i> <span class="fraction"><span class="top">3</span><span class="bottom">5</span></span> (3 меньше 5) — это <b>меньше 1</b> (меньше целого).</p>
+            
+            <p>❌ <b>НЕПРАВИЛЬНАЯ ДРОБЬ:</b> Гномик больше рюкзака! Рюкзак маленький, а Гном огромный. Это неправильно, он упадет!<br>
+            <i>Пример:</i> <span class="fraction"><span class="top">8</span><span class="bottom">3</span></span> (8 больше 3) — это <b>больше 1</b>.</p>
+            
+            <p>⚡ <b>Важно:</b> Если Гном и Рюкзак одинаковые (<span class="fraction"><span class="top">5</span><span class="bottom">5</span></span>), то это <b>равно 1</b> (но дробь называется неправильной).</p>
+        </div>
+    </div>
+
+    <div class="task-box">
+        <h2>Задание №1: Охота на правильные дроби</h2>
+        <p>Кликни только на те дроби, которые являются <b>ПРАВИЛЬНЫМИ</b> (меньше единицы).</p>
+        <div id="task1-area">
+            </div>
+        <div id="fb1" class="feedback"></div>
+        <button class="btn btn-check" onclick="checkTask1()">Проверить</button>
+    </div>
+
+    <div class="task-box">
+        <h2>Задание №2: Сравнение с Единицей</h2>
+        <p>Поставь правильный знак: <b>&lt;</b> (меньше), <b>&gt;</b> (больше) или <b>=</b> (равно).</p>
+        
+        <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap;">
+            
+            <div style="text-align: center; margin: 10px;">
+                <span class="fraction"><span class="top">4</span><span class="bottom">7</span></span>
+                <select id="sign1"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
+                1
+            </div>
+
+            <div style="text-align: center; margin: 10px;">
+                <span class="fraction"><span class="top">15</span><span class="bottom">15</span></span>
+                <select id="sign2"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
+                1
+            </div>
+
+            <div style="text-align: center; margin: 10px;">
+                <span class="fraction"><span class="top">102</span><span class="bottom">100</span></span>
+                <select id="sign3"><option>?</option><option>&lt;</option><option>&gt;</option><option>=</option></select>
+                1
+            </div>
+
+        </div>
+        <div id="fb2" class="feedback"></div>
+        <button class="btn btn-check" onclick="checkTask2()">Проверить</button>
+    </div>
+
+</div>
+
+<script>
+    // Генерация задания 1
+    const fractions1 = [
+        {n: 3, d: 4, correct: true},  // Правильная
+        {n: 5, d: 2, correct: false}, // Неправильная
+        {n: 7, d: 7, correct: false}, // Неправильная (равна 1)
+        {n: 1, d: 10, correct: true}, // Правильная
+        {n: 12, d: 5, correct: false},// Неправильная
+        {n: 99, d: 100, correct: true} // Правильная
+    ];
+
+    const container1 = document.getElementById('task1-area');
+    fractions1.forEach((f, index) => {
+        let el = document.createElement('div');
+        el.className = 'fraction-card';
+        el.innerHTML = `<span class="fraction"><span class="top">${f.n}</span><span class="bottom">${f.d}</span></span>`;
+        el.onclick = () => el.classList.toggle('selected');
+        el.dataset.index = index;
+        container1.appendChild(el);
+    });
+
+    function toggleTheory() {
+        let t = document.getElementById('theory');
+        t.style.display = (t.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function checkTask1() {
+        let cards = document.querySelectorAll('.fraction-card');
+        let errorCount = 0;
+        let selectedCount = 0;
+        let missedCount = 0;
+
+        cards.forEach((card, idx) => {
+            let isSelected = card.classList.contains('selected');
+            let isCorrect = fractions1[idx].correct;
+
+            if (isSelected) selectedCount++;
+
+            // Сброс цвета
+            card.style.borderColor = '#ccc';
+
+            if (isSelected && !isCorrect) {
+                errorCount++;
+                card.style.borderColor = 'red'; // Ошибка
+            } else if (!isSelected && isCorrect) {
+                missedCount++;
+            }
+        });
+
+        let fb = document.getElementById('fb1');
+        if (errorCount === 0 && missedCount === 0 && selectedCount > 0) {
+            fb.innerHTML = "🏆 Отлично! Ты нашел все правильные дроби. У них числитель меньше знаменателя.";
+            fb.className = "feedback success";
+        } else if (errorCount > 0) {
+            fb.innerHTML = "🤔 Ой! Ты выбрал дробь, где верхнее число БОЛЬШЕ (или равно) нижнему. Это неправильные дроби.";
+            fb.className = "feedback error";
+        } else if (missedCount > 0) {
+            fb.innerHTML = "🧐 Ты нашел не всё. Поищи еще дроби, где верхнее число меньше нижнего.";
+            fb.className = "feedback error";
+        } else {
+            fb.innerHTML = "Ты ничего не выбрал!";
+            fb.className = "feedback error";
+        }
+    }
+
+    function checkTask2() {
+        let s1 = document.getElementById('sign1').value; // 4/7 ... 1 (<)
+        let s2 = document.getElementById('sign2').value; // 15/15 ... 1 (=)
+        let s3 = document.getElementById('sign3').value; // 102/100 ... 1 (>)
+        
+        let fb = document.getElementById('fb2');
+        let errors = [];
+
+        if (s1 !== '<') errors.push("В первом примере: 4 меньше 7, значит дробь меньше 1.");
+        if (s2 !== '=') errors.push("Во втором примере: 15 равно 15, значит это ровно 1.");
+        if (s3 !== '>') errors.push("В третьем примере: 102 больше 100, значит дробь больше 1.");
+
+        if (errors.length === 0) {
+            fb.innerHTML = "🎉 Всё верно! Ты мастер сравнения!";
+            fb.className = "feedback success";
+        } else {
+            fb.innerHTML = "Есть ошибки:<br>" + errors.join("<br>");
+            fb.className = "feedback error";
+        }
+    }
+</script>
+
+</body>
+</html>
