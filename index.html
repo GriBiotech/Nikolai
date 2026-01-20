@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Математика 5 класс | §28</title>
+    <title>Математика 5 класс | §28 (Полный)</title>
     <style>
         :root { --main: #2196F3; --ok: #4CAF50; --err: #F44336; --bg: #E3F2FD; }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
         .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .task-card { margin-top: 20px; }
         .btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; color: white; margin-top: 15px; transition: 0.2s; }
         .btn:hover { opacity: 0.9; transform: scale(1.01); }
         .btn-check { background: var(--ok); }
@@ -26,20 +25,27 @@
         .err-msg { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
         
         #explanation { display: none; background: #FFF8E1; padding: 20px; margin-top: 15px; border-radius: 10px; border-left: 5px solid #FFC107; line-height: 1.5; }
+        .status-bar { display: flex; justify-content: space-between; color: #666; font-size: 14px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2 style="text-align: center; color: #1565C0;">Тренажер: Параграф 28</h2>
+    <h2 style="text-align: center; color: #1565C0;">Тренажер: Параграф 28 (Полный)</h2>
     <div style="background: #E1F5FE; padding: 15px; border-radius: 10px; color: #0277BD; margin-bottom: 20px;">
-        💡 <b>Подсказка:</b><br>
-        Если нужно перечислить числа, пиши их через запятую: <b>1, 2, 3</b>
+        💡 <b>Как вводить ответы:</b><br>
+        • Дроби через косую черту: <b>5/4</b><br>
+        • Списки чисел через запятую: <b>1, 2, 3</b><br>
+        • Десятичные числа можно через точку или запятую.
     </div>
 
     <div class="task-card">
-        <div style="font-size: 14px; color: gray; margin-bottom: 10px;">Вопрос <span id="qNum">1</span> из <span id="qTotal">10</span></div>
-        <div id="taskText" style="font-size: 22px; font-weight: 500; margin-bottom: 25px; line-height: 1.4;">Загрузка...</div>
+        <div class="status-bar">
+            <span>Задача: <span id="taskName" style="font-weight:bold"></span></span>
+            <span><span id="qNum">1</span> из <span id="qTotal">20</span></span>
+        </div>
+        
+        <div id="taskText" style="font-size: 20px; font-weight: 500; margin-bottom: 25px; line-height: 1.4;">Загрузка...</div>
         
         <div style="text-align: center;">
             <input type="text" id="ans" placeholder="Твой ответ..." autocomplete="off">
@@ -48,7 +54,7 @@
         <button class="btn btn-check" onclick="check()">Проверить</button>
         <div id="feedback" class="feedback"></div>
         
-        <button class="btn btn-explain" id="explainBtn" onclick="showExpl()">🤔 Объясни, как решать</button>
+        <button class="btn btn-explain" id="explainBtn" onclick="showExpl()">🤔 Объясни решение</button>
         <div id="explanation"></div>
         
         <button class="btn btn-next" id="nextBtn" onclick="nextTask()">Следующая задача ➡</button>
@@ -56,28 +62,43 @@
 </div>
 
 <script>
-    // id: нужен для идентификации типа ответа
-    // a: правильный ответ. Если строка с запятыми - это список. Если массив [8] - это число.
+    // ПОЛНАЯ БАЗА ЗАДАЧ (5.132 - 5.162)
     const tasks = [
-        { t: "Запиши через запятую (например: 1, 2...) все числители, при которых дробь <span class='frac'><span class='top'>x</span><span class='bottom'>7</span></span> будет <b>правильной</b>.", a: "1,2,3,4,5,6", e: "Дробь правильная, если числитель <b>меньше</b> знаменателя.<br>Знаменатель 7.<br>Числа меньше 7: 1, 2, 3, 4, 5, 6." },
+        // ОСНОВНАЯ ТЕМА
+        { id: "5.132", t: "MN = 12 см. Найди длину AB, если AB = <span class='frac'><span class='top'>2</span><span class='bottom'>3</span></span> MN.", a: [8], e: "12 : 3 * 2 = 8 см." },
+        { id: "5.132 (б)", t: "MN = 12 см. Найди длину CD, если CD = <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> MN.", a: [16], e: "12 : 3 * 4 = 16 см." },
+        { id: "5.133", t: "Единичный отрезок = 12 клеток. Сколько клеток в отрезке длиной <span class='frac'><span class='top'>5</span><span class='bottom'>6</span></span>?", a: [10], e: "12 клеток : 6 * 5 = 10 клеток." },
         
-        { t: "Запиши через запятую все знаменатели, при которых дробь <span class='frac'><span class='top'>6</span><span class='bottom'>x</span></span> будет <b>неправильной</b>.", a: "1,2,3,4,5,6", e: "Дробь неправильная, если числитель <b>больше или равен</b> знаменателю.<br>Числитель 6.<br>Значит знаменатель должен быть от 1 до 6." },
+        { id: "5.134 (а)", t: "Запиши через запятую все <b>числители</b>, при которых дробь <span class='frac'><span class='top'>x</span><span class='bottom'>7</span></span> правильная.", a: "1,2,3,4,5,6", e: "x < 7. Числа: 1, 2, 3, 4, 5, 6." },
+        { id: "5.134 (б)", t: "Запиши через запятую все <b>знаменатели</b>, при которых дробь <span class='frac'><span class='top'>6</span><span class='bottom'>x</span></span> неправильная.", a: "1,2,3,4,5,6", e: "x ≤ 6. Числа: 1, 2, 3, 4, 5, 6." },
         
-        { t: "Длина отрезка MN = 12 см. Найди длину отрезка AB, если он составляет <span class='frac'><span class='top'>2</span><span class='bottom'>3</span></span> длины MN.", a: [8], e: "Чтобы найти часть, делим на низ (знаменатель) и умножаем на верх (числитель):<br>12 : 3 * 2 = 8 см." },
+        { id: "5.135", t: "Найди натуральные <b>a</b> (через запятую), чтобы <span class='frac'><span class='top'>a</span><span class='bottom'>8</span></span> была правильной, а <span class='frac'><span class='top'>5</span><span class='bottom'>a</span></span> — неправильной.", a: "1,2,3,4,5", e: "a < 8 и a ≤ 5. Ответ: 1, 2, 3, 4, 5." },
         
-        { t: "Длина отрезка MN = 12 см. Найди длину отрезка CD, если он составляет <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> длины MN.", a: [16], e: "12 : 3 * 4 = 16 см.<br>(Отрезок получился больше исходного, так как дробь неправильная)." },
+        { id: "5.137", t: "Из 1 кг муки — 4 пирога. Сколько муки на 11 пирогов? (Ответ дробью)", a: "11/4", e: "11 раз по 1/4 = 11/4." },
+        { id: "5.138", t: "Ремонт шел 55 дней (<span class='frac'><span class='top'>5</span><span class='bottom'>4</span></span> плана). Сколько дней по плану?", a: [44], e: "55 : 5 * 4 = 44." },
+        { id: "5.139", t: "Робот сделал 120 деталей (<span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> нормы). Какова норма?", a: [90], e: "120 : 4 * 3 = 90." },
+        { id: "5.140", t: "Турист прошел 20 км (<span class='frac'><span class='top'>5</span><span class='bottom'>6</span></span> пути). Весь путь?", a: [24], e: "20 : 5 * 6 = 24." },
+        { id: "5.141", t: "Концерт (120 мин) длился <span class='frac'><span class='top'>13</span><span class='bottom'>10</span></span> плана. Сколько минут?", a: [156], e: "120 : 10 * 13 = 156." },
+
+        // ЗАДАЧИ НА СРАВНЕНИЕ И СООБРАЗИТЕЛЬНОСТЬ
+        { id: "5.143", t: "При каких натуральных <b>a</b> верно: <span class='frac'><span class='top'>a</span><span class='bottom'>9</span></span> < 1 ? (Запиши через запятую)", a: "1,2,3,4,5,6,7,8", e: "Дробь меньше 1, если она правильная (числитель меньше знаменателя). a < 9." },
+        { id: "5.143 (б)", t: "При каких натуральных <b>a</b> верно: <span class='frac'><span class='top'>a</span><span class='bottom'>9</span></span> > 1 ? (Запиши наименьшее такое число)", a: [10], e: "Дробь больше 1, если числитель БОЛЬШЕ знаменателя. Первое число после 9 — это 10." },
         
-        { t: "Найди натуральные <b>a</b> (через запятую), при которых:<br>дробь <span class='frac'><span class='top'>a</span><span class='bottom'>8</span></span> правильная,<br>И дробь <span class='frac'><span class='top'>5</span><span class='bottom'>a</span></span> неправильная.", a: "1,2,3,4,5", e: "1) a < 8 (чтобы первая была правильной).<br>2) a ≤ 5 (чтобы вторая была неправильной).<br>Подходят числа от 1 до 5." },
+        { id: "5.146", t: "Используя цифры 1, 3, 5, запиши <b>все</b> правильные дроби, которые можно составить. (Пример: 1/3, 1/5...)", a: "1/3, 1/5, 3/5", e: "Числитель должен быть меньше знаменателя. Варианты: 1/3, 1/5, 3/5." },
         
-        { t: "Из 1 кг муки получается 4 пирога. Сколько кг муки нужно для 11 пирогов?<br>(Ответ запиши дробью, например 5/4)", a: "11/4", e: "Один пирог — это 1/4 кг.<br>11 пирогов — это 11 раз по 1/4 = 11/4 кг." },
+        // ПОВТОРЕНИЕ (Задачи ближе к 5.162)
+        { id: "5.150", t: "Какую часть часа составляют 17 минут? (Ответ дробью)", a: "17/60", e: "В часе 60 минут. Значит 17 из 60." },
         
-        { t: "Строители работали 55 дней. Это составило <span class='frac'><span class='top'>5</span><span class='bottom'>4</span></span> от плана. Сколько дней было в плане?", a: [44], e: "55 дней — это 5 частей (числитель).<br>1 часть = 55 : 5 = 11 дней.<br>План (знаменатель) — 4 части.<br>11 * 4 = 44 дня." },
+        { id: "5.158", t: "Реши уравнение: 38x - 16x = 1474. Чему равен x?", a: [67], e: "38x - 16x = 22x.<br>22x = 1474<br>x = 1474 : 22 = 67." },
         
-        { t: "Робот сделал 120 деталей. Это <span class='frac'><span class='top'>4</span><span class='bottom'>3</span></span> нормы. Какова норма?", a: [90], e: "120 деталей — это 4 части.<br>1 часть = 30.<br>Норма (3 части) = 30 * 3 = 90." },
+        { id: "5.159 (а)", t: "Найди значение выражения: 2² + 4²", a: [20], e: "4 + 16 = 20." },
+        { id: "5.159 (б)", t: "Найди значение выражения: (2 + 4)²", a: [36], e: "(6)² = 36." },
         
-        { t: "Турист прошел 20 км, что составило <span class='frac'><span class='top'>5</span><span class='bottom'>6</span></span> всего маршрута. Какова длина всего маршрута?", a: [24], e: "20 км — это 5 частей.<br>1 часть = 4 км.<br>Весь путь (6 частей) = 4 * 6 = 24 км." },
+        { id: "5.160", t: "Задача на движение. Скорость катера 25 км/ч, скорость течения 3 км/ч. Какова скорость катера <b>против</b> течения?", a: [22], e: "Против течения: 25 - 3 = 22 км/ч." },
         
-        { t: "Концерт (120 мин) длился <span class='frac'><span class='top'>13</span><span class='bottom'>10</span></span> запланированного времени. Сколько минут шел концерт?", a: [156], e: "План: 120 мин.<br>1/10 часть = 12 мин.<br>Шел 13 частей: 12 * 13 = 156 мин." }
+        { id: "5.161", t: "Периметр квадрата 64 см. Найди длину его стороны.", a: [16], e: "У квадрата 4 равные стороны. 64 : 4 = 16 см." },
+        
+        { id: "5.162", t: "Блиц-опрос: Существует ли неправильная дробь меньше 1? (Ответ: да или нет)", a: "нет", e: "Нет. Неправильная дробь всегда равна 1 или больше 1." }
     ];
 
     let current = 0;
@@ -89,10 +110,11 @@
 
     function load(idx) {
         let task = tasks[idx];
+        document.getElementById('taskName').innerText = task.id;
         document.getElementById('qNum').innerText = idx + 1;
         document.getElementById('taskText').innerHTML = task.t;
         
-        // Очистка полей
+        // Очистка
         document.getElementById('ans').value = '';
         document.getElementById('feedback').style.display = 'none';
         document.getElementById('explainBtn').style.display = 'none';
@@ -102,47 +124,44 @@
     }
 
     function check() {
-        // Получаем "сырой" ответ пользователя
-        let rawInput = document.getElementById('ans').value;
+        let rawInput = document.getElementById('ans').value.toLowerCase(); // приводим к нижнему регистру для "нет"
         let task = tasks[current];
         let isCorrect = false;
 
-        // ЛОГИКА ПРОВЕРКИ
-        
-        // 1. Если правильный ответ - это СПИСОК (строка с запятыми "1,2,3")
+        // Логика проверки
         if (typeof task.a === 'string' && task.a.includes(',')) {
-            // Убираем пробелы, разбиваем по запятой, сортируем числа
-            // Пример: ввел "2, 1, 3" -> стало "1,2,3"
-            let userNums = rawInput.replace(/\s/g, '').split(',').filter(n => n).map(Number).sort((a,b)=>a-b).join(',');
-            let correctNums = task.a.split(',').map(Number).sort((a,b)=>a-b).join(',');
-            
-            if (userNums === correctNums) isCorrect = true;
-        }
-        
-        // 2. Если правильный ответ - это ЧИСЛО (массив [8])
+            // Список чисел или дробей
+            let userStr = rawInput.replace(/\s/g, '').split(',').sort().join(',');
+            let corStr = task.a.replace(/\s/g, '').split(',').sort().join(',');
+            // Для простых списков чисел делаем доп. сортировку по возрастанию, если там только цифры
+            if (!userStr.includes('/')) {
+                 userStr = rawInput.replace(/\s/g, '').split(',').map(Number).sort((a,b)=>a-b).join(',');
+                 corStr = task.a.replace(/\s/g, '').split(',').map(Number).sort((a,b)=>a-b).join(',');
+            }
+            if (userStr === corStr) isCorrect = true;
+        } 
         else if (Array.isArray(task.a)) {
-            // Здесь заменяем запятую на точку (2,5 -> 2.5)
+            // Числовой ответ
             let userNum = parseFloat(rawInput.replace(',', '.').replace(/\s/g, ''));
             if (Math.abs(userNum - task.a[0]) < 0.1) isCorrect = true;
-        }
-        
-        // 3. Если ответ - ДРОБЬ строкой ("11/4")
+        } 
         else {
-            if (rawInput.replace(/\s/g, '') === task.a) isCorrect = true;
+            // Строка (11/4 или "нет")
+            if (rawInput.replace(/\s/g, '') === task.a.replace(/\s/g, '')) isCorrect = true;
         }
 
-        // ВЫВОД РЕЗУЛЬТАТА
+        // Вывод
         let fb = document.getElementById('feedback');
         fb.style.display = 'block';
 
         if (isCorrect) {
-            fb.innerHTML = "✅ <b>Правильно! Молодец!</b>";
+            fb.innerHTML = "✅ <b>Верно!</b>";
             fb.className = "feedback ok-msg";
             document.querySelector('.btn-check').style.display = 'none';
             document.getElementById('nextBtn').style.display = 'block';
             document.getElementById('explainBtn').style.display = 'none';
         } else {
-            fb.innerHTML = "❌ <b>Ошибка.</b> Попробуй еще раз или посмотри объяснение.";
+            fb.innerHTML = "❌ <b>Ошибка.</b>";
             fb.className = "feedback err-msg";
             document.getElementById('explainBtn').style.display = 'block';
         }
@@ -151,7 +170,7 @@
     function showExpl() {
         let ex = document.getElementById('explanation');
         ex.style.display = 'block';
-        ex.innerHTML = "<b>Как решать:</b><br>" + tasks[current].e;
+        ex.innerHTML = "<b>Решение:</b><br>" + tasks[current].e;
     }
 
     function nextTask() {
@@ -159,22 +178,20 @@
         if (current < tasks.length) load(current);
         else {
             document.querySelector('.container').innerHTML = `
-                <div style="text-align: center; padding: 40px;">
-                    <h1>🏆 ПОБЕДА!</h1>
-                    <p style="font-size: 20px;">Ты прошел весь параграф 28!</p>
-                    <button class='btn btn-next' onclick='location.reload()' style='display:block'>Начать заново</button>
-                </div>`;
+            <div style="text-align: center; padding: 40px;">
+                <h1>🏆 ТЫ ГЕНИЙ!</h1>
+                <p>Все задачи (до 5.162) решены.</p>
+                <button class='btn btn-next' onclick='location.reload()' style='display:block'>Начать заново</button>
+            </div>`;
         }
     }
 
-    // Запуск при старте
-    init();
-    
-    // Обработка Enter
+    // Enter для проверки
     document.getElementById('ans').addEventListener('keypress', function (e) {
         if (e.key === 'Enter') check();
     });
 
+    init();
 </script>
 
 </body>
